@@ -75,6 +75,8 @@ flowchart TD
 - Nemotron ASR 環境：建一個 venv，裝 `mlx`, `mlx-audio[stt]`，下載
   `divergentlabs/Nemotron-3.5-Transcribe-30B-A4B-MLX`（4-bit，約 15GB）。
   本專案假設它在 `~/nemotron-asr-test/`，jarvis 跟它共用 venv 與模型。
+  - 想在 jarvis 之外、零散地把影片/音檔轉逐字稿（不想每次重載 15GB 模型）？
+    看 [`asr-service/`](asr-service/)——常駐版 Nemotron，localhost HTTP，一支 30 秒片 ~1–5 秒。
 - 語音合成模型：`mlx-community/Breeze-TTS-2-mlx-8bit`（首次 `load_model` 會自動下載）
 - venv 內再裝：`openwakeword`, `sounddevice`（喚醒詞/VAD 用到 openwakeword 內建的
   `hey_jarvis_v0.1.onnx` 與 `silero_vad.onnx`）
