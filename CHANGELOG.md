@@ -2,6 +2,11 @@
 
 每晚 12 點自動盤整當天的調教，去個人化後 commit。
 
+## 2026-11-28（下午）新增「眼睛」：文件解析服務
+- 新增 `vision-service/`：給賈維斯裝上**文件解析**能力（一張文件圖 → 結構化 Markdown：標題/段落/閱讀順序/表格＋多語言 OCR）。用 NVIDIA **Nemotron 3.5 Parse**（~631M 小模型）的社群 **MLX 8-bit** 版（~1.08GB），Apple Silicon 直接能跑，一頁約數秒
+- `parse.sh`：預設把輸出清成好讀 Markdown（LaTeX 表格轉 Markdown 表），`--raw` 保留座標與版面類別標記
+- 跟「耳朵」（`asr-service/`，Nemotron **Transcribe**）成對：同家族、都本機。英文與繁體中文文件皆實測可用；已知千分位逗號偶爾會被看成句點
+
 ## 2026-11-28
 - 新增獨立的**常駐 ASR 服務**（`asr-service/`）：Nemotron 模型載入一次後常駐、對 localhost 開 HTTP，給 jarvis 以外的零散轉稿需求用（例如把下載的短影片轉逐字稿）。一支 30 秒短片從冷啟動 ~13 秒降到常駐 ~1–5 秒
 - `asr.sh` 客戶端：服務沒開會自動啟動；非 wav 自動用 ffmpeg 轉檔；可帶 `lang=zh` 強制中文與 `vocab` 字庫
