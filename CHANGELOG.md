@@ -2,6 +2,11 @@
 
 每晚 12 點自動盤整當天的調教，去個人化後 commit。
 
+## 2026-12-01
+- 她說「達芬奇」或「達文西」，賈維斯會聽懂是剪片軟體，直接打開 DaVinci Resolve。
+- 說「剪片軟體」也一樣，不用記英文名稱，就能叫出 DaVinci Resolve。
+- 之後要開剪片工具，用中文說就好，賈維斯會照樣開啟。
+
 ## 2026-11-28（下午）新增「眼睛」：文件解析服務
 - 新增 `vision-service/`：給賈維斯裝上**文件解析**能力（一張文件圖 → 結構化 Markdown：標題/段落/閱讀順序/表格＋多語言 OCR）。用 NVIDIA **Nemotron 3.5 Parse**（~631M 小模型）的社群 **MLX 8-bit** 版（~1.08GB），Apple Silicon 直接能跑，一頁約數秒
 - `parse.sh`：預設把輸出清成好讀 Markdown（LaTeX 表格轉 Markdown 表），`--raw` 保留座標與版面類別標記
